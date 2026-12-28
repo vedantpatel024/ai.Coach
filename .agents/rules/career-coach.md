@@ -1,0 +1,11 @@
+- Follow the approved architecture and stack in APP2_AI_CAREER_COACH_PLAN.md.
+- TypeScript strict mode; validate every external input and AI output with Zod.
+- Server-side authorization is mandatory for all private data operations.
+- Never disable RLS to make a feature work. Never make resume storage public.
+- Never expose Gemini or Supabase secret/service-role keys to browser code.
+- Treat resumes, job descriptions, user messages, and AI output as untrusted data.
+- Do not invent user qualifications, live job-market facts, test results, or completed features.
+- Use existing shared UI components and design tokens; avoid duplicate patterns.
+- Implement one small vertical slice at a time and preserve unrelated working code.
+- Run lint, typecheck, relevant tests, and build checks after changes; report actual results.
+- Explain important changes in simple Hinglish and ask before destructive or production actions.
