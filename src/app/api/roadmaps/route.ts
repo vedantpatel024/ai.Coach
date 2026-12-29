@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ThinkingLevel } from "@google/genai";
 import { getAuthenticatedUser } from "@/lib/dal/auth";
 import { AIConfigError, getGeminiClient, getGeminiModel } from "@/lib/ai/client";
 import { ROADMAP_SYSTEM_PROMPT } from "@/lib/ai/prompts";
@@ -70,7 +71,9 @@ export async function POST(request: Request) {
         systemInstruction: ROADMAP_SYSTEM_PROMPT,
         responseMimeType: "application/json",
         responseJsonSchema: ROADMAP_GEMINI_SCHEMA,
-        maxOutputTokens: 2500,
+        maxOutputTokens: 2000,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        abortSignal: AbortSignal.timeout(25000),
       },
     });
 

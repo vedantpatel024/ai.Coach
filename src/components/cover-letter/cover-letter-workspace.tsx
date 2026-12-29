@@ -325,7 +325,17 @@ export function CoverLetterWorkspace({
               {message}
             </div>
           )}
-          {!active ? (
+          {generating ? (
+            <div className="space-y-3 animate-pulse py-4" aria-busy="true">
+              <div className="h-4 w-48 rounded bg-secondary" />
+              <div className="h-3 w-full rounded bg-secondary/70" />
+              <div className="h-3 w-11/12 rounded bg-secondary/70" />
+              <div className="h-3 w-full rounded bg-secondary/70" />
+              <div className="h-3 w-4/5 rounded bg-secondary/70" />
+              <div className="h-3 w-full rounded bg-secondary/70" />
+              <div className="h-3 w-3/4 rounded bg-secondary/70" />
+            </div>
+          ) : !active ? (
             <div className="flex h-80 items-center justify-center text-center text-xs text-muted-foreground">
               Fill in the job details on the left and click Generate Draft.
             </div>

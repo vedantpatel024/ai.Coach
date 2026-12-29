@@ -234,7 +234,27 @@ export function RoadmapWorkspace({
                     </>
                   )}
                 </Button>
-                {active && (
+                {loading && (
+        <div className="grid gap-6 lg:grid-cols-[300px_1fr] animate-pulse" aria-busy="true">
+          <Card>
+            <CardContent className="space-y-3 p-5">
+              <div className="h-6 w-3/4 rounded bg-secondary" />
+              <div className="h-20 w-full rounded-lg bg-secondary/70" />
+              <div className="h-4 w-36 rounded bg-secondary" />
+              <div className="h-9 w-full rounded-lg bg-secondary" />
+            </CardContent>
+          </Card>
+          <Card className="p-5 sm:p-6">
+            <div className="grid gap-5 md:grid-cols-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-40 rounded-xl bg-secondary/70" />
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {!loading && active && (
                   <Button
                     type="button"
                     variant="outline"
@@ -249,7 +269,27 @@ export function RoadmapWorkspace({
         </Card>
       )}
 
-      {active && (
+      {loading && (
+        <div className="grid gap-6 lg:grid-cols-[300px_1fr] animate-pulse" aria-busy="true">
+          <Card>
+            <CardContent className="space-y-3 p-5">
+              <div className="h-6 w-3/4 rounded bg-secondary" />
+              <div className="h-20 w-full rounded-lg bg-secondary/70" />
+              <div className="h-4 w-36 rounded bg-secondary" />
+              <div className="h-9 w-full rounded-lg bg-secondary" />
+            </CardContent>
+          </Card>
+          <Card className="p-5 sm:p-6">
+            <div className="grid gap-5 md:grid-cols-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-40 rounded-xl bg-secondary/70" />
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {!loading && active && (
         <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
           {/* Left Summary Column (matches reference video layout) */}
           <div className="space-y-4">

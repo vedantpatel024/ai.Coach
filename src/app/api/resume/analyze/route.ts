@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ThinkingLevel } from "@google/genai";
 import { getAuthenticatedUser } from "@/lib/dal/auth";
 import { AIConfigError, getGeminiClient, getGeminiModel } from "@/lib/ai/client";
 import { RESUME_ANALYZER_SYSTEM_PROMPT } from "@/lib/ai/prompts";
@@ -118,7 +119,9 @@ ${extractedText}
         systemInstruction: RESUME_ANALYZER_SYSTEM_PROMPT,
         responseMimeType: "application/json",
         responseJsonSchema: RESUME_GEMINI_SCHEMA,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 1800,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        abortSignal: AbortSignal.timeout(25000),
       },
     });
 

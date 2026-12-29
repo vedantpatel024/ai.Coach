@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ThinkingLevel } from "@google/genai";
 import { getAuthenticatedUser } from "@/lib/dal/auth";
 import {
   appendMessage,
@@ -86,6 +87,13 @@ export async function POST(request: Request) {
     const ai = getGeminiClient();
 
     let conversationId = parsed.data.conversationId;
+    const [priorMessages, profile] = await Promise.all([
+      conversationId
+        ? getConversationMessages(auth.supabase, auth.user.id, conversationId)
+        : Promise.resolve([]),
+      getUserProfile(),
+    ]);
+
     if (conversationId) {
       const { data: existing } = await auth.supabase
         .from("conversations")
@@ -109,11 +117,6 @@ export async function POST(request: Request) {
       conversationId = conv.id;
     }
 
-    const priorMessages = await getConversationMessages(
-      auth.supabase,
-      auth.user.id,
-      conversationId
-    );
     await appendMessage(
       auth.supabase,
       auth.user.id,
@@ -121,8 +124,6 @@ export async function POST(request: Request) {
       "user",
       parsed.data.message
     );
-
-    const profile = await getUserProfile();
     const profileContext = profile
       ? `\n\nUser Profile Context (use only as background, do not invent missing facts):\n- Target Role: ${profile.target_role || "Not specified"}\n- Experience Level: ${profile.experience_level}\n- Skills: ${profile.skills.join(", ") || "Not specified"}\n- Preferred Region: ${profile.preferred_region || "Not specified"}`
       : "";
@@ -141,7 +142,8 @@ export async function POST(request: Request) {
       contents: prompt,
       config: {
         systemInstruction: CAREER_CHAT_SYSTEM_PROMPT + profileContext,
-        maxOutputTokens: 1500,
+        maxOutputTokens: 1200,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
       },
     });
 

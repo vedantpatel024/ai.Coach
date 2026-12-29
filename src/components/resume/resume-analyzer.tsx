@@ -215,7 +215,34 @@ export function ResumeAnalyzer({
 
       {/* Right Analysis Report */}
       <div>
-        {!active ? (
+        {loading ? (
+          <div className="space-y-4 animate-pulse" aria-busy="true">
+            <Card>
+              <CardHeader className="flex flex-row items-start justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <div className="h-5 w-48 rounded bg-secondary" />
+                  <div className="h-3 w-72 rounded bg-secondary/70" />
+                </div>
+                <div className="h-16 w-16 rounded-2xl bg-secondary" />
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <div className="h-3 w-full rounded bg-secondary/70" />
+                <div className="h-3 w-5/6 rounded bg-secondary/70" />
+              </CardContent>
+            </Card>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[1, 2, 3, 4].map((i) => (
+                <Card key={i}>
+                  <CardContent className="space-y-2 p-5">
+                    <div className="h-4 w-32 rounded bg-secondary" />
+                    <div className="h-3 w-full rounded bg-secondary/70" />
+                    <div className="h-3 w-4/5 rounded bg-secondary/70" />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        ) : !active ? (
           <Card className="flex min-h-[420px] flex-col items-center justify-center p-8 text-center">
             <ShieldCheck className="mb-3 h-10 w-10 text-muted-foreground" />
             <h2 className="text-base font-semibold">
